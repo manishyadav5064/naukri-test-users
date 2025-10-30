@@ -1,0 +1,173 @@
+{
+  "profileId": "",
+
+  "profile": {
+    "name": "harsh",
+    "birthDate": "2001-01-01",
+    "gender": "M",
+    "contactAddress": "Plot 807 Flat FF201, Sector 2 Vasundhra",
+    "mailCity": "Ghaziabad",
+    "pincode": "201012",
+    "maritalStatus": { "id": "N", "value": "Single/unmarried" },
+    "category": { "id": "1", "value": "General" },
+    "workStatus": { "id": "1", "value": "Have US H1 Visa" },
+    "workPermitForCountry": [{ "id": "1", "value": "India" }],
+
+    "city": { "id": 220, "value": "Noida", "subValue": "" },
+    "country": { "id": 11, "value": "INDIA" },
+    "noticePeriod": { "id": "1", "value": "15 Days or less" },
+    "experience": { "year": 2, "month": 4 },
+    "currency": "INR",
+    "absoluteCtc": "400000",
+    "absoluteExpectedCtc": "700000",
+    "expectedCtcCurrency": "INR",
+
+    "desiredRoleTypeId": [
+      { "id": 140620, "value": "Full Stack Developer" },
+      { "id": 140622, "value": "Software Engineer" },
+      { "id": 141000, "value": "Backend Developer" }
+    ],
+    "newLocationPrefId": [
+      { "id": 139, "value": "Pune" },
+      { "id": 220, "value": "Noida" },
+      { "id": 9508, "value": "Delhi / NCR" },
+      { "id": 9513, "value": "Remote" },
+      { "id": 73, "value": "Gurugram" }
+    ],
+    "desiredJobType": ["", "permanent", "contractual"],
+    "desiredEmploymentType": ["Full Time", "Part Time"],
+    "shiftPrefTime": { "id": "F", "value": "Flexible" },
+    "joinDate": "",
+
+    "entityIndustryTypeId": { "id": 109 },
+    "entityDepartment": { "id": 5, "value": "Engineering - Software Development" },
+    "entityRoleCategory": { "id": 1007, "value": "Software Development" },
+    "entityRole": { "id": 248, "value": "Full Stack Developer" },
+
+    "keySkills": "Java,Spring Boot,React.js,Node.js,REST API,MySQL,MongoDB,HTML,CSS,JavaScript,Git",
+    "resumeHeadline": "Passionate Full Stack Developer with 2+ years of experience building scalable web applications using Java, Spring Boot, React.js, and RESTful APIs.",
+    "summary": "Versatile Full Stack Developer skilled in both backend and frontend technologies. Experienced in developing REST APIs using Spring Boot, integrating databases like MySQL and MongoDB, and crafting responsive UI with React.js and Tailwind CSS. Adept at working in Agile environments and implementing CI/CD pipelines for smooth deployment."
+  },
+
+  "user": {
+    "mobile": "9898898977",
+    "residencePhone": { "countryCode": "", "areaCode": "", "phoneNumber": "" }
+  },
+
+  "educations": [
+    {
+      "course": { "id": "12", "value": "B.Tech/B.E." },
+      "courseType": "F",
+      "educationType": { "id": "1", "value": "Graduation/Diploma" },
+      "entityInstitute": { "id": "90000332", "value": "Ajmal Khan Tibbiya College, Aligarh" },
+      "specialisation": { "id": "9", "value": "Computer Science" },
+      "yearOfStart": 2019,
+      "yearOfCompletion": 2023,
+      "educationId": -1,
+      "grade": { "id": "", "value": "" },
+      "marks": ""
+    }
+  ],
+
+  "employments": [
+    {
+      "employmentType": "current",
+      "jobDescription": "Developing and maintaining full stack web applications using Java, Spring Boot, React.js, and REST APIs. Responsible for designing scalable backend services, optimizing SQL queries, and ensuring seamless frontend integration with backend systems.",
+      "organization": "Newgen",
+      "organizationId": 429510,
+      "startDate": "2023-02-01",
+      "endDate": "",
+      "experienceType": "F",
+      "keySkills": "Java,Spring Boot,React.js,Node.js,MySQL,MongoDB,HTML,CSS,JavaScript,Git",
+      "designation": "Full Stack Developer",
+      "designationId": "140620"
+    }
+  ],
+
+  "itskills": [
+    {
+      "entitySkill": "Java",
+      "entitySkillId": "26836",
+      "version": "17",
+      "lastUsed": { "id": "2025", "value": "2025" },
+      "experienceTime": { "year": "2", "month": "" },
+      "sid": -1
+    },
+    {
+      "entitySkill": "Spring Boot",
+      "entitySkillId": "26838",
+      "version": "3.x",
+      "lastUsed": { "id": "2025", "value": "2025" },
+      "experienceTime": { "year": "2", "month": "" },
+      "sid": -1
+    },
+    {
+      "entitySkill": "React.js",
+      "entitySkillId": "26840",
+      "version": "18",
+      "lastUsed": { "id": "2025", "value": "2025" },
+      "experienceTime": { "year": "1", "month": "6" },
+      "sid": -1
+    },
+    {
+      "entitySkill": "Node.js",
+      "entitySkillId": "26842",
+      "version": "20",
+      "lastUsed": { "id": "2025", "value": "2025" },
+      "experienceTime": { "year": "1", "month": "" },
+      "sid": -1
+    }
+  ],
+
+  "languages": [
+    {
+      "languageId": -1,
+      "ability": ["read", "write", "speak"],
+      "lang": "English",
+      "proficiency": { "id": "2", "value": "Proficient" },
+      "entityLanguageId": "1"
+    },
+    {
+      "languageId": -1,
+      "ability": ["read", "write", "speak"],
+      "lang": "Hindi",
+      "proficiency": { "id": "2", "value": "Proficient" },
+      "entityLanguageId": "2"
+    }
+  ],
+
+  "disability": {
+    "haveDisabilityCertificate": "N",
+    "disabled": "N",
+    "subDisabilityTypeId": 0,
+    "disabilityId": -1
+  },
+
+  "extendedProfile": {
+    "workDiversity": { "data": [] },
+    "serviceType": { "isDelete": true },
+    "serviceNumber": { "isDelete": true },
+    "enrollmentDate": { "isDelete": true },
+    "careerBreak": {
+      "data": [
+        {
+          "comingFromBreak": false,
+          "reasonOfBreak": { "isDelete": true },
+          "breakDuration": { "isDelete": true }
+        }
+      ]
+    },
+    "militaryExperience": { "data": [{ "id": 3 }] },
+    "dischargeDate": { "isDelete": true },
+    "rank": { "isDelete": true }
+  },
+
+  "profileAdditional": {
+    "fixedCtc": "400000",
+    "variableCtc": "",
+    "stocks": [],
+    "salaryDDId": 1,
+    "profileId": "",
+    "locality": null
+  }
+}

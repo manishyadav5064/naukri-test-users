@@ -1,0 +1,16 @@
+{
+  "name": "Harsh",
+  "email": "",
+  "password": "aaaaaa",
+  "mobile": "9898909066",
+  "userType": "exp",
+  "othersrcp": "22636",
+  "mailer": {
+    "UP": true,
+    "CS": true,
+    "CS2": true,
+    "UP2": true,
+    "VA": true,
+    "PM": true
+  }
+}

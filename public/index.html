@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naukri Test User Creator</title>
+  <link rel="icon" href="https://static.naukimg.com/s/7/123/i/favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --primary: #0073e6;
+      --primary-dark: #005bb5;
+      --text: #1f2937;
+      --border: #d1d5db;
+      --bg: #f5f7fa;
+      --radius: 10px;
+      --naukri-font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--naukri-font);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      width: 100%;
+      background: white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+    }
+
+    .header img {
+      height: 36px;
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      width: 420px;
+      max-width: 90%;
+      margin-top: 60px;
+      padding: 35px 35px 40px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: var(--primary-dark);
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: 0.3s;
+      box-sizing: border-box;
+      background-color: #fff;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 6px rgba(0, 115, 230, 0.2);
+      outline: none;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 10px;
+      transition: background 0.2s ease-in-out, transform 0.1s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    #output {
+      margin-top: 25px;
+      background: #f9fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius);
+      padding: 15px;
+      font-family: monospace;
+      font-size: 13px;
+      max-height: 350px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #111;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* Smooth animation */
+    .card, input, select, button {
+      transition: all 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <img src="https://static.naukimg.com/s/0/0/i/naukri-identity/naukri_gnb_logo.svg" alt="Naukri.com Logo" />
+  </div>
+
+  <div class="card">
+    <h1>Test User Creator</h1>
+
+    <div class="form-group">
+      <label for="email">Email ID</label>
+      <input type="email" id="email" placeholder="Enter user email" required />
+    </div>
+
+    <div class="form-group">
+      <label for="userType">User Type</label>
+      <select id="userType" required>
+        <option value="">-- Select Type --</option>
+        <option value="DEV">DEV</option>
+        <option value="QA">QA</option>
+      </select>
+    </div>
+
+    <button id="createUserBtn">Create User</button>
+
+    <div id="output"></div>
+    <div class="footer">© 2025 Naukri.com | Powered by local Node proxy</div>
+  </div>
+
+  <script>
+    async function createUser() {
+      const email = document.getElementById("email").value.trim();
+      const userType = document.getElementById("userType").value;
+      const output = document.getElementById("output");
+
+      if (!email || !userType) {
+        output.textContent = "⚠️ Please fill both fields.";
+        return;
+      }
+
+      output.textContent = "⏳ Sending first API request (account)...";
+
+      try {
+        const accountPayload = await fetch("accountPayload.json").then(r => r.json());
+        accountPayload.email = email;
+
+        const accountRes = await fetch("/api/account", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(accountPayload)
+        });
+
+        const accountData = await accountRes.json();
+
+        const validationErrors = accountData.data?.validationErrors;
+        if (validationErrors?.length) {
+          const messages = validationErrors.map(e => `${e.field}: ${e.message}`).join("\n");
+          output.textContent = `⚠️ Validation Error(s):\n${messages}`;
+          return;
+        }
+
+        if (!accountRes.ok || accountData.data?.statusCode >= 400) {
+          throw new Error(JSON.stringify(accountData, null, 2));
+        }
+
+        const profileId = accountData.data?.profileId;
+        const cookieString = accountData.cookies || "";
+        const naukAtMatch = cookieString.match(/nauk_at=([^;]+)/);
+        const naukAt = naukAtMatch ? naukAtMatch[1] : null;
+
+        output.textContent = `✅ Step 1 success!\nProfile ID: ${profileId}\nToken: ${naukAt}\n\n⏳ Sending second API request (profile)...`;
+
+        if (!profileId || !naukAt) throw new Error("Missing profileId or nauk_at token.");
+
+        const fileName = userType === "DEV" ? "profilePayloadDev.json" : "profilePayloadQA.json";
+        const profilePayload = await fetch(fileName).then(r => r.json());
+        profilePayload.profileId = profileId;
+
+        const profileRes = await fetch("/api/profile", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ payload: profilePayload, token: naukAt })
+        });
+
+        const profileData = await profileRes.json();
+
+        if (!profileRes.ok || profileData.statusCode >= 400)
+          throw new Error(JSON.stringify(profileData, null, 2));
+
+        output.textContent =
+          `🎯 All steps done successfully!\n\nAccount Response:\n${JSON.stringify(accountData, null, 2)}\n\nProfile Response:\n${JSON.stringify(profileData, null, 2)}`;
+      } catch (err) {
+        output.textContent = "❌ Error:\n" + err.message;
+      }
+    }
+
+    document.getElementById("createUserBtn").addEventListener("click", createUser);
+  </script>
+</body>
+</html>
