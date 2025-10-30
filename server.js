@@ -1,13 +1,23 @@
+// server.js
 import express from "express";
 import fetch from "node-fetch";
 import cors from "cors";
-import serverless from "serverless-http"; // ✅ required for Vercel
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
+const PORT = process.env.PORT || 3000;
+
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
-// ✅ STEP 1 — Create Account
+/* ------------------------------
+   STEP 1 — Create Account
+------------------------------ */
 app.post("/api/account", async (req, res) => {
   console.log("✅ /api/account hit");
 
@@ -38,14 +48,16 @@ app.post("/api/account", async (req, res) => {
       return res.status(500).json({ error: "Invalid JSON from account API" });
     }
 
-    return res.json({ data, cookies });
+    res.json({ data, cookies });
   } catch (err) {
     console.error("❌ Account API error:", err);
     res.status(500).json({ error: err.message });
   }
 });
 
-// ✅ STEP 2 — Update Profile
+/* ------------------------------
+   STEP 2 — Update Profile
+------------------------------ */
 app.post("/api/profile", async (req, res) => {
   console.log("✅ /api/profile hit");
 
@@ -65,7 +77,8 @@ app.post("/api/profile", async (req, res) => {
           clientid: "d3skt0p",
           "content-type": "application/json",
           origin: "https://www.naukri.com",
-          referer: "https://www.naukri.com/mnjuser/profile",
+          referer:
+            "https://www.naukri.com/mnjuser/profile?id=&altresid&action=modalOpen",
           systemid: "Naukri",
           "x-http-method-override": "PUT",
         },
@@ -74,8 +87,6 @@ app.post("/api/profile", async (req, res) => {
     );
 
     const text = await response.text();
-    console.log("📦 Profile raw response:", text);
-
     let data;
     try {
       data = JSON.parse(text);
@@ -84,12 +95,27 @@ app.post("/api/profile", async (req, res) => {
       return res.status(500).json({ error: "Invalid JSON from profile API" });
     }
 
-    return res.json(data);
+    res.json(data);
   } catch (err) {
     console.error("❌ Profile API error:", err);
     res.status(500).json({ error: err.message });
   }
 });
 
-export default app; // ✅ Required for Vercel
-export const handler = serverless(app);
+/* ------------------------------
+   STEP 3 — Serve Frontend
+------------------------------ */
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+/* ------------------------------
+   Local Development Mode
+------------------------------ */
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () =>
+    console.log(`🚀 Running locally: http://localhost:${PORT}`)
+  );
+}
+
+export default app;
